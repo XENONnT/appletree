@@ -286,13 +286,11 @@ class ComponentSim(Component):
             if data_name == nodep_data_name:
                 continue
             try:
-                dependencies.append(
-                    {
-                        "plugin": self._plugin_class_registry[data_name],
-                        "provides": data_name,
-                        "depends_on": self._plugin_class_registry[data_name].depends_on,
-                    }
-                )
+                dependencies.append({
+                    "plugin": self._plugin_class_registry[data_name],
+                    "provides": data_name,
+                    "depends_on": self._plugin_class_registry[data_name].depends_on,
+                })
             except KeyError:
                 raise ValueError(f"Can not find dependency for {data_name}")
 
