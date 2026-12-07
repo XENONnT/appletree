@@ -54,13 +54,11 @@ def test_mixed_coordinate_type_2d():
         assert len(m.coordinate_type) == 3
 
         # Interpolate at a few interior points
-        pos = jnp.array(
-            [
-                [0.25, 100.0, -0.5],
-                [0.5, 1000.0, 0.0],
-                [0.75, 5000.0, 0.5],
-            ]
-        )
+        pos = jnp.array([
+            [0.25, 100.0, -0.5],
+            [0.5, 1000.0, 0.0],
+            [0.75, 5000.0, 0.5],
+        ])
         vals = m.apply(pos)
         assert np.all(np.isfinite(vals))
         assert np.all(vals >= map_vals.min())
@@ -81,13 +79,11 @@ def test_mixed_coordinate_type_2d():
         m_uniform = _build_map_from_dict(data_uniform, name="u3d")
         m_mixed = _build_map_from_dict(data_mixed, name="m3d")
 
-        pos = jnp.array(
-            [
-                [10.0, 100.0, 1000.0],
-                [100.0, 1000.0, 10000.0],
-                [500.0, 5000.0, 50000.0],
-            ]
-        )
+        pos = jnp.array([
+            [10.0, 100.0, 1000.0],
+            [100.0, 1000.0, 10000.0],
+            [500.0, 5000.0, 50000.0],
+        ])
         npt.assert_allclose(m_uniform.apply(pos), m_mixed.apply(pos), atol=1e-6)
 
     assert isinstance(m.coordinate_type, list)
